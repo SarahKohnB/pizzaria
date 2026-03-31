@@ -1,4 +1,4 @@
-//Esse código é um Model (Modelo) em JavaScript (Node.js) que gerencia as operações de um sistema de pizzaria no banco de dados SQLite. 
+// Esse código é um Model (Modelo) em JavaScript (Node.js) que gerencia as operações de um sistema de pizzaria no banco de dados SQLite. 
 // Ele lida com a criação, leitura, atualização e exclusão de pedidos.
 
 // Importa as funções de conexão e comandos do banco de dados SQLite

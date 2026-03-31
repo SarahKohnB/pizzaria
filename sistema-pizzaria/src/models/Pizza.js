@@ -1,5 +1,6 @@
-// Este código é o Model de Pizza.
-//  Ele funciona de forma muito parecida com o de Pedidos, mas com um detalhe importante: ele lida com a conversão de objetos para texto (JSON), já que o SQLite não guarda "listas de preços" nativamente.
+// Esse código é o Model de Pizza.
+// Vai permitir editar e excluir pizzas
+// Ele funciona de forma muito parecida com o de pedidos, mas com um detalhe importante: ele lida com a conversão de objetos para texto (JSON), já que o SQLite não guarda "listas de preços".
 
 // Importa as ferramentas para conversar com o banco de dados SQLite
 const { ready, query, run, get } = require('../database/sqlite');

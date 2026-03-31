@@ -1,12 +1,18 @@
+//Esse arquivo é o que chamamos de Seed (Semente). 
+//Em programação, um "Seeder" serve para popular o banco de dados com dados iniciais. (pesquisei essa informação no gemini)
+//Imagine que você acabou de instalar o sistema e ele está vazio; este código "planta" os primeiros usuários, clientes e pizzas para que você possa testar o sistema imediatamente sem ter que cadastrar tudo na mão.
+
 require('dotenv').config();
 const { ready, run, query } = require('./src/database/sqlite');
 const bcrypt = require('bcryptjs');
 
+// Função principal que vai "semear" os dados
 async function seed() {
   try {
-    await ready;
+    await ready; // Espera a conexão com o banco estar pronta
     console.log('🧹 Limpando banco...');
 
+    // Remove todos os dados existentes para começar do zero (CUIDADO!)
     run('DELETE FROM itens_pedido');
     run('DELETE FROM pedidos');
     run('DELETE FROM pizzas');
@@ -14,13 +20,16 @@ async function seed() {
     run('DELETE FROM usuarios');
 
     try {
+      // Reinicia os contadores de ID (faz o próximo ID ser 1 novamente)
       run("DELETE FROM sqlite_sequence WHERE name IN ('itens_pedido','pedidos','pizzas','clientes','usuarios')");
-    } catch(_) { }
+    } catch(_) { /* Se a tabela for nova, esse comando pode falhar silenciosamente */ }
 
     console.log('✅ Banco limpo');
 
+    // Cria uma senha padrão "123456" criptografada para os usuários iniciais
     const hash = await bcrypt.hash('123456', 10);
 
+    // --- CRIAÇÃO DE USUÁRIOS (EQUIPE) ---
     run('INSERT INTO usuarios (nome, email, senha, perfil) VALUES (?, ?, ?, ?)',
       ['Administrador Master', 'admin@pizzaria.com', hash, 'Administrador']);
     run('INSERT INTO usuarios (nome, email, senha, perfil) VALUES (?, ?, ?, ?)',
@@ -30,8 +39,10 @@ async function seed() {
 
     console.log('✅ 3 usuários criados');
 
+    // --- CRIAÇÃO DE CLIENTES ---
+    // Lista de clientes fictícios com endereços e observações
     const clientes = [
-      ['Lucas Ferreira Santos',   '11991234501', {rua:'Rua das Acácias',numero:'142',bairro:'Vila Madalena',cidade:'São Paulo',cep:'05435-000'}, 'Alérgico a glúten'],
+      ['Lucas Ferreira Santos',   '11991234501', {rua:'Rua das Academias',numero:'142',bairro:'Vila Madalena',cidade:'São Paulo',cep:'05435-000'}, 'Alérgico a glúten'],
       ['Camila Rodrigues Lima',   '11991234502', {rua:'Av. Paulista',numero:'900',bairro:'Bela Vista',cidade:'São Paulo',cep:'01310-100'}, ''],
       ['Rafael Oliveira Costa',   '11991234503', {rua:'Rua Oscar Freire',numero:'55',bairro:'Jardins',cidade:'São Paulo',cep:'01426-001'}, 'Prefere entrega após 19h'],
       ['Isabela Martins Souza',   '11991234504', {rua:'Rua Consolação',numero:'310',bairro:'Consolação',cidade:'São Paulo',cep:'01302-000'}, ''],
@@ -55,10 +66,12 @@ async function seed() {
 
     for (const [nome, tel, end, obs] of clientes) {
       run('INSERT INTO clientes (nome, telefone, endereco, observacoes) VALUES (?, ?, ?, ?)',
-        [nome, tel, JSON.stringify(end), obs]);
+        [nome, tel, JSON.stringify(end), obs]); // O endereço vira texto (JSON) para caber no banco
     }
     console.log('✅ 20 clientes criados');
 
+    // --- CRIAÇÃO DO CARDÁPIO (PIZZAS) ---
+    // Lista com: Nome, Descrição, Ingredientes, Preços (P, M, G) e Categoria
     const pizzas = [
       ['Calabresa','Clássica brasileira, presença garantida em qualquer mesa','Calabresa fatiada, cebola e azeitona',{P:35,M:45,G:55},'tradicional'],
       ['Margherita','A tradição italiana em cada fatia','Molho de tomate, mussarela e manjericão fresco',{P:34,M:44,G:54},'tradicional'],
@@ -93,11 +106,13 @@ async function seed() {
     console.log('======================================');
     console.log('Login: admin@pizzaria.com | Senha: 123456');
     console.log('======================================');
-    process.exit(0);
+    
+    process.exit(0); // Finaliza o script com sucesso
   } catch (err) {
     console.error('❌ ERRO NO SEED:', err);
-    process.exit(1);
+    process.exit(1); // Finaliza com erro
   }
 }
 
+// Chama a função para rodar
 seed();
