@@ -61,7 +61,7 @@ Como você já tem todos os cÓdigos disponíveis, agora vamos tentar fazer esse
 
 # 🚀 Como Rodar o Sistema
 
-agora que esta tudo instalado, volte para a opção powershell da linha de comando para finalmente fazer o servidor rodar e digite as seguintes infromações:
+Agora que esta tudo instalado, volte para a opção powershell da linha de comando para finalmente fazer o servidor rodar e digite as seguintes informações:
 
 1. Entre na pasta:
 
