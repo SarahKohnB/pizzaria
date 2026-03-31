@@ -42,7 +42,6 @@ Como precisavamos criar as pastas e colocar no lugar certo, vou ensinar com as m
 
 4. Arquivos Finais: Na raiz (sistema-pizzaria/), crie os arquivos vazios .gitignore e pizzaria.db.
 
-[!TIP]
 Prontinho, agora é necessário instalar na area de extensões do VScode o SQLite3 Editor, para que sua tabela funcione. Depois que você instalar vai ver que dentro de pizzaria.db (que voce criou anteriormente) surgiram diversas informações.
 
 ---
